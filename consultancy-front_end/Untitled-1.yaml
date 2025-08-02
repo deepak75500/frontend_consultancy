@@ -1,0 +1,27 @@
+fileupload_validation_1:
+  username:  "r9691171@gmail.com"
+  password: "fapo gpbg xqmx fcva"      
+  label1: "processing_files"
+  label2: "noattach"
+  database_host: "m2.oci.sandron.co"
+  database_user: "root"
+  database_password: "SandronUbuntu@123"
+  database_name: "mysql-build-002"
+  to_save_pdf: "/home/shiva/Documents/GitHub/consultancy/pdf/upload/fileupload"
+  to_save_pdf1: "/home/shiva/Documents/GitHub/consultancy/pdf/upload/file_upload"
+  to_save_various_files: "/home/shiva/Documents/GitHub/consultancy/pdf/upload/various_files"
+  process_file_settle: "/home/shiva/Documents/GitHub/consultancy/pdf/upload/process""
+  not_process_settle: "/home/shiva/Documents/GitHub/consultancy/pdf/upload/not_process"
+  scanned: "/home/shiva/Documents/GitHub/consultancy/pdf/upload/scanned"
+  json_path: "/home/shiva/Documents/GitHub/consultancy/text.json"
+
+fileupload_validation_2:
+  database_host: "m2.oci.sandron.co"
+  database_user: "root"
+  database_password: "SandronUbuntu@123"
+  database_name: "mysql-build-002"
+  json_path: "/home/shiva/Documents/GitHub/consultancy/text.json"
+  process_file_settle: "/home/shiva/Documents/GitHub/consultancy/pdf/upload/process""
+  not_process_settle: "/home/shiva/Documents/GitHub/consultancy/pdf/upload/not_process"
+  to_save_pdf: "C:\\Users\\Deepa\\OneDrive\\Desktop\\email_file" #from email_validation_1
+  

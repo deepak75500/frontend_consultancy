@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roles</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .logo a{
+            .logo {
+        font-size: 24px;
+        font-weight: bold;
+        color: black; /* Example color */
+        text-decoration: none;
+    /* Add any other styles for your logo */
+        }
+        }
+        .menu-bar {
+            background-color: red; /* Background color of the menu bar */
+            padding: 10px 0; /* Add padding to the menu bar */
+        }
+
+        .menu-bar ul {
+            display: flex; /* Use flexbox layout */
+            justify-content: space-between; /* Evenly space items */
+            align-items: center; /* Center vertically */
+            list-style-type: none; /* Remove bullet points from the list */
+            margin: 0; /* Remove default margin */
+            padding: 0; /* Remove default padding */
+        }
+
+        .menu-bar li {
+            position: relative; /* Position dropdowns relative to list items */
+        }
+
+        .menu-bar li:first-child {
+    width: 250px;
+}
+
+/* .menu-bar li:first-child a {
+    color: red; 
+    font-weight: bold; 
+    text-decoration: none; 
+} */
+
+
+        .menu-bar li:not(:first-child) a {
+            color: black; /* Text color of all other items */
+            font-size: 1.2em; /* Increase the font size for all other items */
+            text-decoration: none; /* Remove underline for all other items */
+            padding: 10px 20px; /* Add padding to all other items */
+        }
+
+        .dropdown_contents ul {
+
+list-style-type: none; /* Remove bullet points */
+padding: 10px 20px  10px 20px;
+margin: 0;
+position: absolute;
+background-color: white;
+display: none; /* Hide dropdown contents by default */
+width: 250px;
+z-index: 1; /* Ensure dropdown is above other elements */
+}
+
+.dropdown_contents ul li {
+display: block; /* Display list items vertically */
+font-weight: normal; /* Remove bold styling */
+font-size: 13px;
+}
+
+.dropdown_contents ul li a {
+display: block;
+padding: 10px 20px; /* Add padding to dropdown items */
+text-decoration: none;
+color: black;
+}
+
+.dropdown_contents.show ul {
+display: block; /* Show dropdown contents when .show class is added */
+}
+    .show {
+        display: block !important; /* Override display none for show class */
+    }
+    .error {
+    color: white;
+    }
+
+.response {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+
+    .table-container {
+        overflow: auto; /* Enable both horizontal and vertical scrolling */
+        max-height: 450px; /* Adjust height as needed */
+        max-width: 1475px;
+        padding-top: 100px;
+    }
+
+    table {
+    width: 150%;
+    border-collapse: collapse;
+    table-layout: fixed; /* Adjust table column width based on content */
+}
+
+
+    th, td {
+        padding: 8px;
+        border: 1px solid #ddd;
+        text-align: center;
+        width: 150px;
+    }
+
+    th {
+        background-color: rgb(249, 249, 249);
+        color: rgb(0, 0, 0);
+    }
+
+    tr:nth-child(even) {
+        background-color: #f2f2f2;
+    }
+
+    input[type="text"] {
+        width: 90%;
+        padding: 5px;
+        box-sizing: border-box;
+    }
+    footer {
+        margin-top: 10px;
+        text-align: right;
+    }
+    
+    .page-count-box {
+        display: inline-block;
+        position: relative;
+    }
+    
+    .page-count {
+        padding: 5px 10px;
+        background-color: #ccc;
+        color: black;
+        border: 1px solid #aaa;
+        border-radius: 5px;
+    }
+    
+    .down-arrow {
+        position: absolute;
+        top: 50%;
+        right: -20px;
+        transform: translateY(-50%);
+        width: 0;
+        height: 0;
+        border-left: 8px solid transparent;
+        border-right: 8px solid transparent;
+        border-top: 8px solid black;
+    }
+
+.page-count-box{
+    padding-left: 1300px;
+    padding-top: 15px;
+}
+
+.added_buttons{
+    padding-top: 15px;
+}
+
+.footer {
+    background-color: white; /* Background color of the footer */
+    color: black; /* Text color of the footer */
+    text-align: center; /* Align text to the center */
+    padding: 10px; /* Decrease padding to reduce the size of the footer */
+    position: fixed; /* Fix the footer to the bottom */
+    width: 100%; /* Make the footer span the entire width */
+    bottom: 0; /* Align the footer to the bottom of the viewport */
+    font-size: 14px; /* Decrease font size to reduce the size of the text */
+}
+
+.footer-line {
+    border-top: 1px solid black; /* Add a 1px solid line on top */
+    margin-top: 10px; /* Add margin above the line */
+}
+ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+
+.report-button{
+    background-color: blue;
+    border-radius: 5px; /* Set background color */
+    color: black; /* Set text color */
+    padding: 10px 20px; /* Adjust padding */
+    border: none; /* Remove border */
+    cursor: pointer; /* Change cursor to pointer on hover */
+}
+
+.report-button:hover{
+    background-color: skyblue; /* Darken background color on hover */
+    color: white; /* Change text color on hover */
+}
+.user-list-heading {
+    margin-top: 20px; 
+    font-weight: bold;
+    font-size: 50px;
+}
+.add-customer-button {
+            position: absolute;
+            top: 70px;
+            left: 10px;
+            z-index: 2; /* Ensure button is above other elements */
+            background-color: blue; /* Blue background color */
+            color: white; /* White text color */
+            font-size: 16px; /* Increased font size */
+            padding: 10px; /* Increased padding */
+        }
+        .green-navbar {
+    background-color: green; /* Change navbar background color */
+}
+
+.green-button {
+    background-color: green; /* Change button background color */
+}
+
+/* Yellow theme */
+.yellow-navbar {
+    background-color: yellow; /* Change navbar background color */
+}
+
+.yellow-button {
+    background-color: yellow; /* Change button background color */
+}
+
+/* Red theme */
+.red-navbar {
+    background-color: red; /* Change navbar background color */
+}
+
+.red-button {
+    background-color: red; /* Change button background color */
+}
+
+    </style>
+</head>
+<body>
+    <nav class="menu-bar">
+        <ul>
+            <li><a href = "#"><img src="zetwerk.png" id = "logo"> </a></li>
+            <li><a href="{{ url_for('homepage') }}">Document Status</a></li>
+            <!-- <form action="/uploaddocument" method="post"> -->
+                <li><a href="{{ url_for('uploaddocument') }}">Document Upload</a></li>
+            <!-- </form> -->
+            
+            <li class="dropdown">
+                <a href="#" class="dropdown_button">Administrator <i class="fa fa-caret-down"></i></a>
+                <div class="dropdown_contents">
+                    <ul>
+                        <li><a href="#">Report Format</a></li>
+                        <li><a href="{{ url_for('add_user') }}">User</a></li>
+                        <li><a href="{{ url_for('Roles') }}">Role</a></li>
+                        <li><a href="{{ url_for('add_customer') }}">Customer</a></li>
+                        <li><a href="#">Audit</a></li>
+                        <li><a href="{{ url_for('linkcustomer') }}">Link Customer</a></li>
+                        <li><a href="#">BOE HealthChecks</a></li>
+                        <li><a href="#">SB HealthChecks</a></li>
+                        <li><a href="#">BOE/SB HealthChecks</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li class="dropdown">
+                <a href="#" class="dropdown_button">Hello Admin! <i class="fa fa-caret-down"></i></a>
+                <div class="dropdown_contents">
+                    <ul>
+                        <li><a href="#" onclick="changeTheme('green')">Green Theme</a></li>
+                        <li><a href="#" onclick="changeTheme('yellow')">Yellow Theme</a></li>
+                        <li><a href="#" onclick="changeTheme('red')">Red Theme</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li><a href="#" id="logout-link" onclick="logout()">Logout</a></li>
+        </ul>
+        <button class="add-customer-button">Create New Role</button>
+    </nav>
+    <div class="table-container">
+        <table>
+            <tr>
+                <th>Name</th>
+                <th></th>
+            </tr>
+            <tr>
+                <td>User</td>
+                <td>
+                    <a class="report-button">Edit</a>
+                </td>
+            </tr>
+            <tr><td>Super User</td>
+                <td>
+                    <a class="report-button">Edit</a>
+                </td>
+            </tr>
+            <tr><td>Administrator</td>
+                <td>
+                    <a class="report-button">Edit</a>
+                </td></tr>
+        </table>
+    </div>
+   
+    <footer class="footer">
+        <div class="footer-line"></div> <!-- Add this line -->
+        <p>&copy; 2023-Sandron impex,ph:9901490063,sathya@sandron.co</p>
+    </footer>
+
+    <script>
+        // JavaScript code to toggle dropdown visibility
+        document.addEventListener('DOMContentLoaded', function () {
+            var dropdowns = document.querySelectorAll('.dropdown');
+            dropdowns.forEach(function (dropdown) {
+                var button = dropdown.querySelector('.dropdown_button');
+                var contents = dropdown.querySelector('.dropdown_contents');
+                button.addEventListener('click', function () {
+                    contents.classList.toggle('show');
+                });
+            });
+        });
+        function changeTheme(theme) {
+        document.documentElement.className = ''; // Reset to remove previous theme classes
+        document.documentElement.classList.add(theme + '-theme'); // Add the selected theme class to the HTML element
+        localStorage.setItem('selectedTheme', theme); // Store the selected theme in local storage
+    }
+
+    // Apply the stored theme on page load
+    window.addEventListener('DOMContentLoaded', function () {
+        var selectedTheme = localStorage.getItem('selectedTheme');
+        if (selectedTheme) {
+            changeTheme(selectedTheme);
+        }
+    });
+
+    var currentTheme = '';
+
+// Function to change the theme
+// Function to change the theme
+function changeTheme(theme) {
+    // Remove existing theme classes from navbar and button
+    var navbar = document.querySelector('.menu-bar');
+    var addButton = document.querySelector('.add-customer-button');
+    navbar.classList.remove('green-navbar', 'yellow-navbar', 'red-navbar');
+    addButton.classList.remove('green-button', 'yellow-button', 'red-button');
+
+    // Add the selected theme class to navbar and button
+    navbar.classList.add(theme + '-navbar');
+    addButton.classList.add(theme + '-button');
+
+    // Store the selected theme in localStorage
+    localStorage.setItem('selectedTheme', theme);
+}
+
+// Function to apply the saved theme when the page is loaded
+window.addEventListener('DOMContentLoaded', function() {
+    // Retrieve the selected theme from localStorage
+    var savedTheme = localStorage.getItem('selectedTheme');
+
+    // If a theme was previously selected, apply it
+    if (savedTheme) {
+        changeTheme(savedTheme);
+    }
+});
+function logout() {
+    // Clear any session-related data
+    sessionStorage.clear(); // Clear all data in sessionStorage
+
+    // Replace the current URL with the login page URL
+    history.pushState(null, '', 'LOGIN.html');
+
+    // Close the current tab
+    window.close();
+
+    // Redirect to the login page
+    window.location.href = "LOGIN.html";
+}
+    </script>
+</body>
+</html>

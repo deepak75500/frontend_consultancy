@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Document</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        .logo a {
+            font-size: 24px;
+            font-weight: bold;
+            color: black;
+            text-decoration: none;
+        }
+
+        .menu-bar {
+            background-color: red;
+            padding: 10px 0;
+        }
+
+        .menu-bar ul {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .menu-bar li {
+            position: relative;
+        }
+
+        .menu-bar li:first-child {
+            background-color: red;
+            padding: 10px 20px;
+        }
+
+        .menu-bar li:first-child a {
+            color: black;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .menu-bar li:not(:first-child) a {
+            color: white;
+            font-size: 1.2em;
+            text-decoration: none;
+            padding: 10px 20px;
+        }
+
+        .menu-bar li a:hover {
+            background-color: black;
+        }
+
+        .dropdown_contents {
+            position: absolute;
+            display: none;
+            background-color: red;
+            box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+            z-index: 1;
+        }
+
+        .dropdown_contents li {
+            display: block;
+            padding: 10px 20px;
+        }
+
+        .dropdown_contents li a {
+            color: white;
+            text-decoration: none;
+            display: block;
+        }
+
+        .dropdown_contents li a:hover {
+            background-color: black;
+        }
+
+        .show {
+            display: block !important;
+        }
+
+        .error {
+            color: red;
+        }
+
+        .response {
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .table-container {
+            overflow: auto;
+            max-height: calc(100vh - 200px);
+            max-width: 1500px;
+            padding-top: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        th,
+        td {
+            padding: 8px;
+            border: 1px solid #ddd;
+            text-align: center;
+            width: calc(100% / 9);
+        }
+
+        th {
+            background-color: rgb(249, 249, 249);
+            color: rgb(0, 0, 0);
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        input[type="text"] {
+            width: 90%;
+            padding: 5px;
+            box-sizing: border-box;
+        }
+
+        footer {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background-color: white;
+            color: black;
+            text-align: center;
+            padding: 10px;
+            font-size: 14px;
+            border-top: 1px solid black;
+        }
+
+        ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .header-button1 {
+            background-color: red;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border: none;
+            border-radius: 5px;
+            display: inline-block;
+            margin-right: 10px;
+            width: 120px;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            margin-left: 10px;
+        }
+
+        .header-button2 {
+            background-color: red;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border: none;
+            border-radius: 5px;
+            display: inline-block;
+            margin-right: 10px;
+            width: 120px;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 600px) {
+
+            .header-button1,
+            .header-button2 {
+                display: block;
+                width: 100%;
+            }
+        }
+
+        .calendar-icon {
+            position: absolute;
+            top: 50%;
+            right: 10px;
+            transform: translateY(-50%);
+            pointer-events: none;
+            cursor: pointer;
+        }
+
+        .calendar-icon img {
+            width: 20px;
+            height: auto;
+        }
+
+        .page-count-box {
+            display: inline-block;
+            position: relative;
+        }
+
+        .page-count {
+            padding: 5px 10px;
+            background-color: #ccc;
+            color: black;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+        }
+
+        .down-arrow {
+            position: absolute;
+            top: 50%;
+            right: -20px;
+            transform: translateY(-50%);
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-top: 8px solid black;
+        }
+
+        .page-count-box {
+            padding-left: 1300px;
+            padding-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="menu-bar">
+        <ul>
+            <li><a href="#" class="logo">zetwerk</a></li>
+            <li><a href="{{ url_for('homepage') }}">Document Status</a></li>
+            <!-- <form action="/uploaddocument" method="post"> -->
+            <li><a href="{{ url_for('uploaddocument') }}">Document Upload</a></li>
+            <!-- </form> -->
+
+            <li class="dropdown">
+                <a href="#" class="dropdown_button">Administrator <i class="fa fa-caret-down"></i></a>
+                <div class="dropdown_contents">
+                    <ul>
+                        <li><a href="#">User</a></li>
+        
+                        <li><a href="{{ url_for('add_user') }}">Customer</a></li>
+            </li>
+
+
+            <li><a href="#">Link Customer</a></li>
+        </ul>
+
+        </div>
+        </li>
+        <li><a href="#">Hello Admin!</a></li>
+        </ul>
+    </nav>
+
+
+
+    <form>
+        <input type="file" name="document" id="document" hidden oninput="uploadDocument(event)" accept=".pdf">
+    </form>
+
+    <div style="display: flex;gap: 1rem">
+        <label for="document">
+            <a class="header-button1">Upload Document</a>
+        </label>
+        <a href="#" class="header-button2">Download list</a>
+    </div>
+    <div class="table-container">
+        <table>
+            <tr>
+                <th>Name</th>
+                <th>File Name</th>
+                <th>Upload Date</th>
+                <th>Converted Date</th>
+                <th>Status</th>
+                <th>Customer Name</th>
+                <th>Document Type</th>
+                <th>Doc Ref No</th>
+                <th>Download</th>
+            </tr>
+            <tr>
+                <td><input type="text" placeholder="Name"></td>
+                <td><input type="text" placeholder="File Name"></td>
+                <td>
+                    <div style="position:relative;"><input type="text" id="uploadDate" class="flatpickr"
+                            placeholder="dd-mm-yyyy">
+                        <div class="calendar-icon" onclick="toggleDatePicker('uploadDate')"></div>
+                    </div>
+                </td>
+                <td>
+                    <div style="position:relative;"><input type="text" id="convertedDate" class="flatpickr"
+                            placeholder="dd-mm-yyyy">
+                        <div class="calendar-icon" onclick="toggleDatePicker('convertedDate')"></div>
+                    </div>
+                </td>
+                <td><input type="text" placeholder="Status"></td>
+                <td><input type="text" placeholder="Customer Name"></td>
+                <td><input type="text" placeholder="Document Type"></td>
+                <td><input type="text" placeholder="Doc Ref No"></td>
+                <td><input type="text" placeholder="Download"></td>
+            </tr>
+            <tr>
+                <td width="100">jcnjisacn</td>
+                <td width="100">PortCode</td>
+                <td width="100">PortCode</td>
+                <td width="100">PortCode</td>
+                <td width="100">PortCode</td>
+                <td width="100">PortCode</td>
+                <td width="100">PortCode</td>
+                <td width="100">PortCode</td>
+                <td width="100">PortCode</td>
+            </tr>
+            <tr>
+                <td width="100">jcnjisacn</td>
+                <td width="100">PortCode</td>
+                <td width="100">PortCode</td>
+                <td width="100">PortCode</td>
+                <td width="100">PortCode</td>
+                <td width="100">PortCode</td>
+                <td width="100">PortCode</td>
+                <td width="100">PortCode</td>
+                <td width="100">PortCode</td>
+            </tr>
+            <tr>
+                <td width="100">jcnjisacn</td>
+                <td width="100">PortCode</td>
+                <td width="100">PortCode</td>
+                <td width="100">PortCode</td>
+                <td width="100">PortCode</td>
+                <td width="100">PortCode</td>
+                <td width="100">PortCode</td>
+                <td width="100">PortCode</td>
+                <td width="100">PortCode</td>
+            </tr>
+            <tr>
+                <td width="100">jcnjisacn</td>
+                <td width="100">PortCode</td>
+                <td width="100">PortCode</td>
+                <td width="100">PortCode</td>
+                <td width="100">PortCode</td>
+                <td width="100">PortCode</td>
+                <td width="100">PortCode</td>
+                <td width="100">PortCode</td>
+                <td width="100">PortCode</td>
+            </tr>
+            <tr>
+                <td width="100">jcnjisacn</td>
+                <td width="100">PortCode</td>
+                <td width="100">PortCode</td>
+                <td width="100">PortCode</td>
+                <td width="100">PortCode</td>
+                <td width="100">PortCode</td>
+                <td width="100">PortCode</td>
+                <td width="100">PortCode</td>
+                <td width="100">PortCode</td>
+            </tr>
+        </table>
+
+    </div>
+
+
+    <div class="page-count-box">
+        <span class="page-count">Page count</span>
+        <div class="down-arrow"></div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-line"></div><!-- Page count element -->
+        <p>&copy; 2023-Sandron impex,ph:9901490063,sathya@sandron.co</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script>
+        document.getElementById('fileInput').addEventListener('change', function () {
+            document.getElementById('uploadForm').submit();
+        });
+        document.addEventListener('DOMContentLoaded', function () {
+            flatpickr('.flatpickr', {
+                dateFormat: 'd-m-Y',
+            });
+        });
+
+        function toggleDatePicker(inputId) {
+            var input = document.getElementById(inputId);
+            if (input._flatpickr.isOpen) {
+                input._flatpickr.close();
+            } else {
+                input._flatpickr.open();
+            }
+        }
+
+        async function uploadDocument(e) {
+            e.preventDefault();
+            let file = e.target.files[0];
+            let formData = new FormData();
+            formData.append("pdf", file);
+            try {
+                let response = await fetch("/uploaddocument", {
+                    method: "POST",
+                    body: formData
+                });
+                if (!response.ok) {
+                    throw new Error("Failed to upload document");
+                }
+            } catch (error) {
+                console.error(error);
+            }
+        }
+    </script>
+</body>
+
+</html>

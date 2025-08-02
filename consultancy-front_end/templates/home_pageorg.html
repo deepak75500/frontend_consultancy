@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .logo a{
+			.logo {
+        font-size: 24px;
+        font-weight: bold;
+        color: black; /* Example color */
+        text-decoration: none;
+    /* Add any other styles for your logo */
+        }
+		}
+        .menu-bar {
+            background-color: red; /* Background color of the menu bar */
+            padding: 10px 0; /* Add padding to the menu bar */
+        }
+
+        .menu-bar ul {
+            display: flex; /* Use flexbox layout */
+            justify-content: space-between; /* Evenly space items */
+            align-items: center; /* Center vertically */
+            list-style-type: none; /* Remove bullet points from the list */
+            margin: 0; /* Remove default margin */
+            padding: 0; /* Remove default padding */
+        }
+
+        .menu-bar li {
+            position: relative; /* Position dropdowns relative to list items */
+        }
+
+        .menu-bar li:first-child {
+    width: 250px;
+}
+
+/* .menu-bar li:first-child a {
+    color: red; 
+    font-weight: bold; 
+    text-decoration: none; 
+} */
+
+
+        .menu-bar li:not(:first-child) a {
+            color: black; /* Text color of all other items */
+            font-size: 1.2em; /* Increase the font size for all other items */
+            text-decoration: none; /* Remove underline for all other items */
+            padding: 10px 20px; /* Add padding to all other items */
+        }
+
+        .dropdown_contents ul {
+
+list-style-type: none; /* Remove bullet points */
+padding: 10px 20px  10px 20px;
+margin: 0;
+position: absolute;
+background-color: white;
+display: none; /* Hide dropdown contents by default */
+width: 250px;
+z-index: 1; /* Ensure dropdown is above other elements */
+}
+
+.dropdown_contents ul li {
+display: block; /* Display list items vertically */
+font-weight: normal; /* Remove bold styling */
+font-size: 13px;
+}
+
+.dropdown_contents ul li a {
+display: block;
+padding: 10px 20px; /* Add padding to dropdown items */
+text-decoration: none;
+color: black;
+}
+
+.dropdown_contents.show ul {
+display: block; /* Show dropdown contents when .show class is added */
+}
+    .show {
+        display: block !important; /* Override display none for show class */
+    }
+    .error {
+    color: white;
+    }
+    .logo a{
+			.logo {
+        font-size: 24px;
+        font-weight: bold;
+        color: black; /* Example color */
+        text-decoration: none;
+    /* Add any other styles for your logo */
+        }
+		}
+.response {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+
+    .table-container {
+        overflow: auto; /* Enable both horizontal and vertical scrolling */
+        max-height: 450px; /* Adjust height as needed */
+        max-width: 1475px;
+        padding-top: 10px;
+    }
+
+    table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed; /* Adjust table column width based on content */
+}
+
+
+    th, td {
+        padding: 8px;
+        border: 1px solid #ddd;
+        text-align: center;
+        width: 150px;
+    }
+
+    th {
+        background-color: rgb(249, 249, 249);
+        color: rgb(0, 0, 0);
+    }
+
+    tr:nth-child(even) {
+        background-color: #f2f2f2;
+    }
+
+    input[type="text"] {
+        width: 90%;
+        padding: 5px;
+        box-sizing: border-box;
+    }
+    footer {
+        margin-top: 10px;
+        text-align: right;
+    }
+    
+    .page-count-box {
+        display: inline-block;
+        position: relative;
+    }
+    
+    .page-count {
+        padding: 5px 10px;
+        background-color: #ccc;
+        color: black;
+        border: 1px solid #aaa;
+        border-radius: 5px;
+    }
+    
+    .down-arrow {
+        position: absolute;
+        top: 50%;
+        right: -20px;
+        transform: translateY(-50%);
+        width: 0;
+        height: 0;
+        border-left: 8px solid transparent;
+        border-right: 8px solid transparent;
+        border-top: 8px solid black;
+    }
+
+.page-count-box{
+    padding-left: 1300px;
+    padding-top: 15px;
+}
+
+.added_buttons{
+    padding-top: 15px;
+}
+
+.footer {
+    background-color: white; /* Background color of the footer */
+    color: black; /* Text color of the footer */
+    text-align: center; /* Align text to the center */
+    padding: 10px; /* Decrease padding to reduce the size of the footer */
+    position: fixed; /* Fix the footer to the bottom */
+    width: 100%; /* Make the footer span the entire width */
+    bottom: 0; /* Align the footer to the bottom of the viewport */
+    font-size: 14px; /* Decrease font size to reduce the size of the text */
+}
+
+.footer-line {
+    border-top: 1px solid black; /* Add a 1px solid line on top */
+    margin-top: 10px; /* Add margin above the line */
+}
+ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+
+.report-button,
+.lifecycle-button {
+    background-color: red;
+    border-radius: 5px; /* Set background color */
+    color: black; /* Set text color */
+    padding: 10px 20px; /* Adjust padding */
+    border: none; /* Remove border */
+    cursor: pointer; /* Change cursor to pointer on hover */
+}
+
+.report-button:hover,
+.lifecycle-button:hover {
+    background-color: darkred; /* Darken background color on hover */
+    color: white; /* Change text color on hover */
+}
+
+.b1,.b2,.b3,.b4{
+    background-color: red;
+    padding: 8px 20px;
+    border-radius: 5px;
+}
+
+.modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+
+        .modal-content {
+    background-color: #fefefe;
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    height: 200px; /* Adjust the height as needed */
+    overflow-y: auto; /* Add vertical scrollbar if content overflows */
+    position: relative;
+}
+
+.modal-content h2 {
+    background-color: brown;
+    margin-bottom: 20px; /* Add margin below the title */
+    border-bottom: 1px solid #888; /* Add border line below the title */
+    padding-bottom: 10px;
+    padding-top: 5px; /* Add padding below the title */
+    padding-left: 5px;
+}
+
+.modal-content label {
+    margin-bottom: 40px; /* Add margin between label and input */
+}
+
+
+        .close-modal-btn {
+            position: absolute;
+            top: 0;
+            right: 0;
+            padding: 10px;
+            cursor: pointer;
+        }
+        .close-second-modal-btn {
+            position: absolute;
+            top: 0;
+            right: 0;
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        .exit-btn {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            background-color: darkred;
+            color: white;
+            cursor: pointer;
+        }
+        .exit-btn:hover {
+            background-color: darkred;
+        }
+        .exit-btn-second-modal {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            background-color: darkred;
+            color: white;
+            cursor: pointer;
+        }
+        .exit-btn-second-modal:hover {
+            background-color: darkred;
+        }
+
+        .generate-report-btn {
+    position: absolute;
+    bottom: 10px;
+    left: 1000px; /* Adjusted position */
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    background-color: darkred;
+    color: white;
+    cursor: pointer;
+}
+
+.generate-report-btn:hover {
+    background-color: darkred;
+}
+
+/* CSS for the second modal */
+#second-modal {
+        display: none;
+        position: fixed;
+        z-index: 1;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        max-height: 700px;
+        background-color: rgba(0, 0, 0, 0.4);
+    }
+
+    #second-modal .modal-content {
+        background-color: #fefefe;
+        margin: 10% auto;
+        padding: 30px;
+        border: 1px solid #888;
+        width: 100%;
+        height: 100%;
+        max-width:max-content;
+        max-height:350px;
+        /* position: relative; Make the content relative for absolute positioning */ 
+    }
+    .second-modal-table {
+        height: 400px;
+        max-width: 500px; /* Adjust the height as needed */
+         /* Enable vertical scrolling if needed */
+    }
+    .close-second-modal-btn {
+        color: #aaa;
+        float: right;
+        font-size: 28px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .exit-second-modal-btn {
+        position: absolute;
+        bottom: 10px; /* Adjust bottom position */
+        right: 10px; /* Adjust right position */
+    }
+
+    .exit-second-modal-btn:hover {
+        background-color: darkred;
+    }
+    .model2{
+        display: none;
+        position: relative;
+        z-index: 1;
+        top:15%;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        /* background-color: rgba(0, 0, 0, 0.4); */
+        max-width: max-content;
+        max-height: max-content;
+    }
+
+    #doc-lifecycle-modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    margin-right: 30%;
+    margin-left: 30%;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    background-color: rgba(0, 0, 0, 0.4);
+    max-width: 700px; /* Set maximum width if needed */
+    height: 100%; /* Adjust the height */
+    max-height:550px; /* Set maximum height if needed */
+    
+}
+
+#doc-lifecycle-modal .modal-content {
+    background-color: #fefefe;
+    margin: 10% auto;
+    padding: 20px; /* Increase padding to create more space around the content */
+    border: 1px solid #888;
+    width: 100%; /* Increase the width of the modal content */
+    height: 100%; /* Adjust the height of the modal content */
+     
+}
+
+
+#doc-lifecycle-modal .modal-content h2 {
+    background-color: brown;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #888;
+    padding-bottom: 10px;
+    padding-top: 5px;
+    padding-left: 5px;
+}
+
+#doc-lifecycle-modal .modal-content label {
+    margin-bottom: 10px;
+}
+
+#doc-lifecycle-modal .modal-content input[type="text"] {
+    width: calc(100% - 22px); /* Adjust width to fit the container */
+    padding: 5px;
+    margin-bottom: 10px;
+}
+
+#doc-lifecycle-modal .modal-content button {
+    background-color: darkred;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    cursor: pointer;
+    
+}
+
+#doc-lifecycle-modal .modal-content button:hover {
+    background-color: #8b0000;
+}
+
+</style>
+</head>
+<body>
+    <nav class="menu-bar">
+        <ul>
+            <li><a href="#" class="logo">zetwerk</a></li>
+            <li><a href="{{ url_for('homepage') }}">Document Status</a></li>
+            <!-- <form action="/uploaddocument" method="post"> -->
+                <li><a href="{{ url_for('uploaddocument') }}">Document Upload</a></li>
+            <!-- </form> -->
+            
+            <li class="dropdown">
+                <a href="#" class="dropdown_button">Administrator <i class="fa fa-caret-down"></i></a>
+                <div class="dropdown_contents">
+                    <ul>
+                        <li><a href="#">Report Format</a></li>
+                        <form action="/createusers" method="post">
+                            <li><a href="{{ url_for('createusers') }}">User</a></li>
+                        </form>
+                        <li><a href="#">Role</a></li>
+                        <li>
+                            <form action="/add_user" method="post">
+                                <li><a href="{{ url_for('add_user') }}">Customer</a></li>
+                            </form>
+                        </li>
+                        <li><a href="#">Audit</a></li>
+                        <form action="/linkcustomer" method="post">
+                            <li><a href="{{ url_for('linkcustomer') }}">Link Customer</a></li>
+                        </form>
+                        <li><a href="#">BOE HealthChecks</a></li>
+                        <li><a href="#">SB HealthChecks</a></li>
+                        <li><a href="#">BOE/SB HealthChecks</a></li>
+                    </ul>
+                </div>
+            </li>
+            <li><a href="#">Hello Admin!</a></li>
+        </ul>
+    </nav>
+    <div class="table-container">
+        <table>
+            <tr>
+                <th width="100">PortCode</th>
+                <th width="100">Doc.Ref</th>
+                <th width="100">Doc.Date</th>
+                <th width="100">Document Type</th>
+                <th width="100">Doc.Status</th>
+                <th width="100">UniqDoc Ref.in Db</th>
+                <th width="100">Importer/Exporter Name</th>
+                <th width="100">Custom Broker</th>
+                <th width="100">Import from/Export to</th>
+                <th></th>
+                <th></th>
+                <th width="100">Invoice count</th>
+                <th width="100">Item count</th>
+                <th width="100">cont. count</th>
+                <th width="100">package</th>
+                <th width="100">Gross Weight</th>
+            </tr>
+            <tr>
+                <td><input type="text" name="portcode"></td>
+                <td><input type="text" name="docref"></td>
+                <td><input type="text" name="docdate"></td>
+                <td><input type="text" name="doctype"></td>
+                <td><input type="text" name="docstatus"></td>
+                <td><input type="text" name="uniqdocref"></td>
+                <td><input type="text" name="importerexporter"></td>
+                <td><input type="text" name="custombroker"></td>
+                <td><input type="text" name="importfromexportto2"></td>
+                <td></td>
+                <td></td>
+                <td><input type="text" name="invoicecount"></td>
+                <td><input type="text" name="contcount"></td>
+                <td><input type="text" name="package"></td>
+                <td><input type="text" name="grossweight"></td>
+                <td><input type="text" name="grossweight"></td>
+            </tr>
+
+            {% for row in data %}
+            <tr>
+                <td>{{ row[2] }}</td>
+                <td>{{ row[3] }}</td>
+                <td>{{ row[4] }}</td>
+                <td>{{ row[5] }}</td>
+                <td>{{ row[6] }}</td>
+                <td>{{ row[7] }}</td>
+                <td>{{ row[8] }}</td>
+                <td>{{ row[9] }}</td>
+                <td>{{ row[10] }}</td>
+                <!-- <td>{{ row[11] }}</td> -->
+                <td><button class="report-button" onclick="openModal()">Report of Doc</button></td>
+                <td><button class="lifecycle-button">Doc Lifecycle</button></td>
+                <td>{{ row[11] }}</td>
+                <td>{{ row[12] }}</td>
+                <td>{{ row[13] }}</td>
+                <td>{{ row[14] }}</td>
+                <td>{{ row[15] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        
+    </div>
+    <div class="page-count-box">
+        <span class="page-count">Page count</span>
+        <div class="down-arrow"></div>
+</div>
+
+<div class="added_buttons">
+    <button class="b1">Report Generator</button>
+    <button class="b2">Clear Filter</button>
+    <button class="b3">Download List</button>
+    <button class="b4">Download Missing OCC/LEO</button>
+</div>
+
+<div id="report-modal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal-btn">&times;</span>
+        <h2>Select Report Format</h2>
+        <form>
+            <label for="report-format">Report Format:</label>
+            <input type="text" id="report-format" name="report-format">
+            <br><br>
+            <button type="button" class="generate-report-btn">Generate Report</button>
+            <button type="button" class="exit-btn">Exit</button>
+        </form>
+    </div>
+</div>
+
+<!-- Your HTML code for the second modal -->
+<div id="second-modal">
+    <div class="modal-content">
+        <span class="close-second-modal-btn">&times;</span>
+        <h2>Select Report Format</h2>
+        <table>
+            <tr>
+                <th>Sl.no</th>
+                <th>PortCode</th>
+                <th>Doc.Ref</th>
+                <th>Doc.Dt</th>
+                <th>Document Type</th>
+                <th>Sl.event</th>
+                <th>Event</th>
+                <th>Update Time</th>
+            </tr>
+            <!-- Add your table rows here -->
+            <tr>
+                <td>1</td>
+                <td>PortCode1</td>
+                <td>DocRef1</td>
+                <td>DocDt1</td>
+                <td>DocumentType1</td>
+                <td>SlEvent1</td>
+                <td>Event1</td>
+                <td>UpdateTime1</td>
+            </tr>
+            <!-- Add more rows as needed -->
+            <tr>
+                <td>1</td>
+                <td>PortCode1</td>
+                <td>DocRef1</td>
+                <td>DocDt1</td>
+                <td>DocumentType1</td>
+                <td>SlEvent1</td>
+                <td>Event1</td>
+                <td>UpdateTime1</td>
+            </tr>
+        </table>
+        <button type="button" class="exit-btn-second-modal">Exit</button>
+    </div>
+</div>
+
+<!-- Your HTML code for the document lifecycle modal -->
+<div id="doc-lifecycle-modal" class = "model2">
+    <div class="modal-content">
+        <span class="close-modal-btn">&times;</span>
+        <h2>Document Lifecycle</h2>
+        <form id="doc-lifecycle-form">
+            <label for="doc-type">Document Type:</label>
+            <input type="text" id="doc-type" name="doc-type">
+            <br><br>
+            <label for="report-format">Report Format:</label>
+            <input type="text" id="report-format" name="report-format">
+            <br><br>
+            <label for="be-no-from">BE No From:</label>
+            <input type="text" id="be-no-from" name="be-no-from">
+            <br><br>
+            <label for="be-no-to">BE No To:</label>
+            <input type="text" id="be-no-to" name="be-no-to">
+            <br><br>
+            <label for="multiple">Multiple (separated by comma):</label>
+            <input type="text" id="multiple" name="multiple">
+            <br><br>
+            <!-- Additional input boxes -->
+            <!-- Add your additional input boxes here -->
+            <button type="button" class="exit-btn">Exit</button>
+        </form>
+    </div>
+</div>
+
+  
+<footer class="footer">
+    <div class="footer-line"></div> <!-- Add this line -->
+    <p>&copy; 2023-Sandron impex,ph:9901490063,sathya@sandron.co</p>
+</footer>
+
+    <script>
+         document.addEventListener('DOMContentLoaded', function () {
+            var dropdowns = document.querySelectorAll('.dropdown');
+            var exitBtn = document.querySelector('.exit-btn');
+            dropdowns.forEach(function (dropdown) {
+                var button = dropdown.querySelector('.dropdown_button');
+                var contents = dropdown.querySelector('.dropdown_contents');
+                button.addEventListener('click', function () {
+                    contents.classList.toggle('show');
+                });
+                exitBtn.addEventListener('click', function () {
+        modal.style.display = 'none'; // Hide the modal
+    });
+            });
+
+            var modal = document.getElementById('report-modal');
+            var reportButton = document.querySelector('.report-button');
+            var closeModalBtn = document.querySelector('.close-modal-btn');
+            
+
+            reportButton.addEventListener('click', function () {
+                modal.style.display = 'block';
+            });
+
+            closeModalBtn.addEventListener('click', function () {
+                modal.style.display = 'none';
+            });
+
+            window.addEventListener('click', function (event) {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', function () {
+        var secondModal = document.getElementById('second-modal');
+        var generateReportBtn = document.querySelector('.generate-report-btn');
+        var closeSecondModalBtn = document.querySelector('.close-second-modal-btn');
+        var exitSecondModalBtn = document.querySelector('.exit-btn-second-modal');
+
+        generateReportBtn.addEventListener('click', function () {
+            secondModal.style.display = 'block';
+            console.log("clicked");
+            
+        });
+
+        closeSecondModalBtn.addEventListener('click', function () {
+            secondModal.style.display = 'none';
+        });
+
+        exitSecondModalBtn.addEventListener('click', function () {
+            secondModal.style.display = 'none';
+            console.log("clicked");
+        });
+
+        window.addEventListener('click', function (event) {
+            if (event.target === secondModal) {
+                secondModal.style.display = 'none';
+            }
+        });
+    });
+
+    document.addEventListener('DOMContentLoaded', function () {
+        var docLifecycleButton = document.querySelector('.lifecycle-button');
+        var docLifecycleModal = document.getElementById('doc-lifecycle-modal');
+        var closeModalBtn = docLifecycleModal.querySelector('.close-modal-btn');
+        var exitBtn = docLifecycleModal.querySelector('.exit-btn');
+
+        docLifecycleButton.addEventListener('click', function () {
+            docLifecycleModal.style.display = 'block';
+
+        });
+
+        closeModalBtn.addEventListener('click', function () {
+            docLifecycleModal.style.display = 'none';
+        });
+
+        exitBtn.addEventListener('click', function () {
+            docLifecycleModal.style.display = 'none';
+        });
+
+        window.addEventListener('click', function (event) {
+            if (event.target === docLifecycleModal) {
+                docLifecycleModal.style.display = 'none';
+            }
+        });
+    });
+    
+    </script>
+</body>
+</html>
